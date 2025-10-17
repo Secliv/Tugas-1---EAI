@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo Microservices Flask dengan JWT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Demo Microservices Flask dengan JWT</h1>
+        <p>
+          Gunakan halaman ini untuk mendemonstrasikan alur autentikasi dan
+          otorisasi antara <strong>auth service</strong>,
+          <strong>course service</strong>, dan <strong>frontend</strong>.
+        </p>
+        <ul>
+          <li>Auth Service: <code>http://localhost:5001</code></li>
+          <li>Course Service: <code>http://localhost:5002</code></li>
+          <li>Frontend: <code>http://localhost:5003</code></li>
+        </ul>
+      </header>
+      <div class="flex">
+        <section>
+          <h2>1. Login</h2>
+          <p>Masukkan kredensial demo untuk mendapatkan token JWT.</p>
+          <form id="login-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" value="mahasiswa" />
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              value="belajar"
+            />
+            <button type="submit">Dapatkan Token</button>
+          </form>
+          <h3>Respons</h3>
+          <pre id="login-response">Belum ada permintaan.</pre>
+        </section>
+        <section>
+          <h2>2. Lihat Mata Kuliah</h2>
+          <p>
+            Token dari langkah pertama otomatis digunakan untuk mengakses daftar
+            mata kuliah yang dilindungi.
+          </p>
+          <button id="fetch-courses" disabled>
+            Ambil Data Mata Kuliah
+          </button>
+          <h3>Data</h3>
+          <pre id="courses-response">Belum ada permintaan.</pre>
+        </section>
+      </div>
+      <footer>
+        <p>
+          Kredensial lain:
+          <span class="badge">dosen / kuliah123</span>
+        </p>
+        <div class="footer-branding">
+          <span class="color-red"></span><span class="color-white"></span>
+          <span>Merah Putih Theme</span>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
